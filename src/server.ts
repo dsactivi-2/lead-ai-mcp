@@ -8,6 +8,7 @@ import { registerAuthTools } from "./auth-tools.js";
 import { registerCallTools } from "./call-tools.js";
 import { registerCallSystemTools } from "./call-system.js";
 import { registerHousecallTools } from "./housecall-tools.js";
+import { registerAIAgentTools } from "./ai-agent-tools.js";
 
 const execAsync = promisify(exec);
 
@@ -43,7 +44,7 @@ async function httpJson(url: string, init?: RequestInit) {
 
 const server = new McpServer({
   name: "lead-ai-housefinder-mcp",
-  version: "2.2.0",
+  version: "2.3.0",
 });
 
 // ============================================
@@ -66,6 +67,9 @@ registerCallSystemTools(server);
 
 // Register Housecall Agent Tools (TTS, IVR, Recording, DTMF)
 registerHousecallTools(server);
+
+// Register AI Agent Tools (Multi-Provider TTS, LLM, Conversations)
+registerAIAgentTools(server);
 
 // ============================================
 // LEAD BUILDER TOOLS (lb_*)
@@ -407,10 +411,11 @@ server.tool(
 // ============================================
 
 async function main() {
-  console.error("[MCP] Lead AI Housefinder MCP Server v2.2.0 starting...");
+  console.error("[MCP] Lead AI Housefinder MCP Server v2.3.0 starting...");
   console.error("[MCP] Auth-System aktiviert - Login erforderlich für Scraper-Tools");
   console.error("[MCP] Call-System aktiviert - Triggers, Queue, History, Retry");
   console.error("[MCP] Housecall-Agent aktiviert - TTS, IVR, Recording, DTMF");
+  console.error("[MCP] AI-Agent aktiviert - OpenAI/Claude/Azure LLM + Multi-TTS");
 
   const transport = new StdioServerTransport();
   await server.connect(transport);
